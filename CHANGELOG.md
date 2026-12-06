@@ -6,6 +6,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-06
+
+### Fixed
+
+- The README no longer repeats its keymap, status and design sections.
+
 ## [0.1.0] - 2026-09-08
 
 ### Added
@@ -57,5 +63,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Kill and backward-kill now absorb the whitespace they would otherwise strand: deleting `b` from
   `(a b c)` gives `(a c)` rather than `(a  c)`, and from `(a b)` gives `(a)` rather than `(a )`.
 
-[Unreleased]: https://github.com/KaiErikNiermann/paredit-redex/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/KaiErikNiermann/paredit-redex/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/KaiErikNiermann/paredit-redex/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/KaiErikNiermann/paredit-redex/releases/tag/v0.1.0
