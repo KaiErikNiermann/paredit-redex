@@ -16,7 +16,7 @@ permissions:
 
 env:
   PNPM_VERSION: "10.14.0"
-  NODE_VERSION: "22"
+  NODE_VERSION: "24"
 
 jobs:
   verify:
