@@ -17,7 +17,7 @@
  * Runs from `pnpm test:oracle`, so neither CI nor a contributor needs Racket.
  */
 
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { DEFAULT_STATE } from "./lex-state";
 import { lexLine } from "./lexer";
@@ -136,7 +136,7 @@ describe.skipIf(!HAS_RACKET)("lexer fuzzing against syntax-color/racket-lexer", 
 
   it("agrees with Racket on generated reader soup", async () => {
     await fc.assert(
-      fc.asyncProperty(source, async (text) => {
+      fc.property(source, async (text) => {
         fc.pre(!hasKnownDivergence(text));
         const mismatches = compareLexers(text, await oracle.lex(text));
         expect(mismatches, report(text, mismatches)).toEqual([]);
@@ -147,11 +147,11 @@ describe.skipIf(!HAS_RACKET)("lexer fuzzing against syntax-color/racket-lexer", 
 
   // A fuzzer that never opens a block comment is silently testing nothing. This
   // asserts the generator actually drives the machine into every state it has.
-  it("drives the lexer through every state and token kind it can reach", () => {
+  it("drives the lexer through every state and token kind it can reach", async () => {
     const statesSeen = new Set<string>();
     const kindsSeen = new Set<string>();
 
-    fc.assert(
+    await fc.assert(
       fc.property(source, (text) => {
         for (const span of lexSourceToSpans(text)) {
           kindsSeen.add(span.cls);
