@@ -13,7 +13,7 @@
  * that would not fail loudly; it would silently mislocate brackets.
  */
 
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { TokenizedDocument } from "./document";
 import type { LexState } from "./lex-state";
@@ -51,8 +51,8 @@ const anyState: fc.Arbitrary<LexState> = fc.oneof(
 );
 
 describe("lexLine is total", () => {
-  it("tiles the line exactly, from any starting state", () => {
-    fc.assert(
+  it("tiles the line exactly, from any starting state", async () => {
+    await fc.assert(
       fc.property(line, anyState, (text, state) => {
         const { tokens } = lexLine(text, state);
         let cursor = 0;
@@ -67,8 +67,8 @@ describe("lexLine is total", () => {
     );
   });
 
-  it("reconstructs the line from its token texts", () => {
-    fc.assert(
+  it("reconstructs the line from its token texts", async () => {
+    await fc.assert(
       fc.property(line, anyState, (text, state) => {
         const { tokens } = lexLine(text, state);
         expect(tokens.map((token) => text.slice(token.start, token.end)).join("")).toBe(text);
@@ -77,8 +77,8 @@ describe("lexLine is total", () => {
     );
   });
 
-  it("is deterministic", () => {
-    fc.assert(
+  it("is deterministic", async () => {
+    await fc.assert(
       fc.property(line, anyState, (text, state) => {
         const first = lexLine(text, state);
         const second = lexLine(text, state);
@@ -94,7 +94,7 @@ describe("the incremental store matches a full relex", () => {
   // The store's own suite covers this with hand-written edits; this generates
   // them, and shrinks a failure down to the smallest edit sequence that shows it
   // rather than leaving sixty of them to read through.
-  it("holds under generated edit sequences", () => {
+  it("holds under generated edit sequences", async () => {
     const edit = fc.record({
       startLine: fc.nat({ max: 12 }),
       startCharacter: fc.nat({ max: 20 }),
@@ -103,7 +103,7 @@ describe("the incremental store matches a full relex", () => {
       text: fc.oneof(fc.constantFrom(...ROBUSTNESS_FRAGMENTS), fc.constant("")),
     });
 
-    fc.assert(
+    await fc.assert(
       fc.property(source, fc.array(edit, { minLength: 1, maxLength: 25 }), (initial, edits) => {
         const document = new TokenizedDocument(initial);
 
